@@ -44,6 +44,14 @@ const en: Labels = {
   sentTitle: "Thanks for your feedback",
   sentBody: "Sent as {ref}. The product team will review it.",
   sendAnother: "Send another",
+  supportTab: "Contact support",
+  supportTitle: "Contact support directly",
+  supportText: "Contact the support team. They can help you right away with anything that should not wait.",
+  supportEmail: "Send us an email",
+  copyEmail: "Copy the email address",
+  copied: "Copied",
+  or: "or",
+  supportRequest: "Submit request",
 };
 
 const fr: Labels = {
@@ -90,6 +98,14 @@ const fr: Labels = {
   sentTitle: "Merci pour votre retour",
   sentBody: "Envoyé sous la référence {ref}. L'équipe produit va l'examiner.",
   sendAnother: "Envoyer un autre retour",
+  supportTab: "Contacter le support",
+  supportTitle: "Contacter directement le support",
+  supportText: "Contactez l'équipe support. Elle peut vous aider tout de suite pour tout ce qui ne peut pas attendre.",
+  supportEmail: "Envoyez-nous un e-mail",
+  copyEmail: "Copier l'adresse e-mail",
+  copied: "Copié",
+  or: "ou",
+  supportRequest: "Envoyer une demande",
 };
 
 const pt: Labels = {
@@ -136,6 +152,14 @@ const pt: Labels = {
   sentTitle: "Obrigado pelo seu feedback",
   sentBody: "Enviado com a referência {ref}. A equipa de produto vai analisá-lo.",
   sendAnother: "Enviar outro",
+  supportTab: "Contactar o suporte",
+  supportTitle: "Contactar diretamente o suporte",
+  supportText: "Contacte a equipa de suporte. Pode ajudá-lo de imediato com tudo o que não pode esperar.",
+  supportEmail: "Envie-nos um email",
+  copyEmail: "Copiar o endereço de email",
+  copied: "Copiado",
+  or: "ou",
+  supportRequest: "Enviar pedido",
 };
 
 const es: Labels = {
@@ -182,6 +206,14 @@ const es: Labels = {
   sentTitle: "Gracias por tus comentarios",
   sentBody: "Enviado con la referencia {ref}. El equipo de producto lo revisará.",
   sendAnother: "Enviar otro",
+  supportTab: "Contactar con soporte",
+  supportTitle: "Contacta directamente con soporte",
+  supportText: "Contacta con el equipo de soporte. Puede ayudarte enseguida con todo lo que no pueda esperar.",
+  supportEmail: "Envíanos un correo",
+  copyEmail: "Copiar la dirección de correo",
+  copied: "Copiado",
+  or: "o",
+  supportRequest: "Enviar solicitud",
 };
 
 const it: Labels = {
@@ -228,6 +260,14 @@ const it: Labels = {
   sentTitle: "Grazie per il tuo feedback",
   sentBody: "Inviato con il riferimento {ref}. Il team di prodotto lo esaminerà.",
   sendAnother: "Invia un altro",
+  supportTab: "Contatta l'assistenza",
+  supportTitle: "Contatta direttamente l'assistenza",
+  supportText: "Contatta il team di assistenza. Può aiutarti subito per tutto ciò che non può aspettare.",
+  supportEmail: "Inviaci un'email",
+  copyEmail: "Copia l'indirizzo email",
+  copied: "Copiato",
+  or: "oppure",
+  supportRequest: "Invia una richiesta",
 };
 
 const ar: Labels = {
@@ -274,6 +314,14 @@ const ar: Labels = {
   sentTitle: "شكرًا على ملاحظاتك",
   sentBody: "أُرسلت برقم المرجع {ref}. سيراجعها فريق المنتج.",
   sendAnother: "إرسال ملاحظة أخرى",
+  supportTab: "التواصل مع الدعم",
+  supportTitle: "تواصل مع الدعم مباشرةً",
+  supportText: "تواصل مع فريق الدعم. يمكنه مساعدتك فورًا في كل ما لا يحتمل الانتظار.",
+  supportEmail: "راسلنا عبر البريد الإلكتروني",
+  copyEmail: "نسخ عنوان البريد الإلكتروني",
+  copied: "تم النسخ",
+  or: "أو",
+  supportRequest: "إرسال طلب",
 };
 
 const de: Labels = {
@@ -320,6 +368,14 @@ const de: Labels = {
   sentTitle: "Vielen Dank für Ihr Feedback",
   sentBody: "Gesendet als {ref}. Das Produktteam wird es prüfen.",
   sendAnother: "Weiteres Feedback senden",
+  supportTab: "Support kontaktieren",
+  supportTitle: "Support direkt kontaktieren",
+  supportText: "Wenden Sie sich an das Support-Team. Es hilft Ihnen sofort bei allem, was nicht warten kann.",
+  supportEmail: "Schreiben Sie uns eine E-Mail",
+  copyEmail: "E-Mail-Adresse kopieren",
+  copied: "Kopiert",
+  or: "oder",
+  supportRequest: "Anfrage senden",
 };
 
 const pl: Labels = {
@@ -366,6 +422,14 @@ const pl: Labels = {
   sentTitle: "Dziękujemy za opinię",
   sentBody: "Wysłano jako {ref}. Zespół produktowy ją przejrzy.",
   sendAnother: "Wyślij kolejną",
+  supportTab: "Kontakt z pomocą",
+  supportTitle: "Skontaktuj się bezpośrednio z pomocą techniczną",
+  supportText: "Skontaktuj się z zespołem pomocy technicznej. Od razu pomoże Ci we wszystkim, co nie może czekać.",
+  supportEmail: "Napisz do nas e-mail",
+  copyEmail: "Kopiuj adres e-mail",
+  copied: "Skopiowano",
+  or: "lub",
+  supportRequest: "Wyślij zgłoszenie",
 };
 
 const nl: Labels = {
@@ -412,6 +476,14 @@ const nl: Labels = {
   sentTitle: "Bedankt voor je feedback",
   sentBody: "Verstuurd als {ref}. Het productteam gaat ernaar kijken.",
   sendAnother: "Nog een versturen",
+  supportTab: "Support contacteren",
+  supportTitle: "Neem direct contact op met support",
+  supportText: "Neem contact op met het supportteam. Zij helpen je meteen met alles wat niet kan wachten.",
+  supportEmail: "Stuur ons een e-mail",
+  copyEmail: "E-mailadres kopiëren",
+  copied: "Gekopieerd",
+  or: "of",
+  supportRequest: "Verzoek indienen",
 };
 
 const cs: Labels = {
@@ -458,6 +530,14 @@ const cs: Labels = {
   sentTitle: "Děkujeme za zpětnou vazbu",
   sentBody: "Odesláno pod číslem {ref}. Produktový tým ji posoudí.",
   sendAnother: "Odeslat další",
+  supportTab: "Kontaktovat podporu",
+  supportTitle: "Kontaktujte přímo podporu",
+  supportText: "Kontaktujte tým podpory. Okamžitě vám pomůže se vším, co nesnese odklad.",
+  supportEmail: "Napište nám e-mail",
+  copyEmail: "Zkopírovat e-mailovou adresu",
+  copied: "Zkopírováno",
+  or: "nebo",
+  supportRequest: "Odeslat požadavek",
 };
 
 export const LOCALES = { en, fr, pt, es, it, ar, de, pl, nl, cs } as const;
