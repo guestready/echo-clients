@@ -7,6 +7,7 @@ export type {
   Labels,
   Page,
   ScreenshotOptions,
+  SupportOptions,
   Ticket,
   TicketType,
   TypeLabels,

@@ -45,6 +45,21 @@ export interface Labels {
   sentTitle: string;
   sentBody: string;
   sendAnother: string;
+  supportTab: string;
+  supportTitle: string;
+  supportText: string;
+  supportEmail: string;
+  copyEmail: string;
+  copied: string;
+  or: string;
+  supportRequest: string;
+}
+
+export interface SupportOptions {
+  /** Shown with a mailto link and a copy button. */
+  email?: string;
+  /** Support request form, opened in a new tab. */
+  url?: string;
 }
 
 export interface ScreenshotOptions {
@@ -75,13 +90,17 @@ export interface FeedbackOptions {
   /** Screenshot included; defaults to 5. */
   maxFiles?: number;
   onSubmitted?: (ticket: Ticket) => void;
+  /** Ticket tabs to show, in the built-in order; defaults to all three. */
+  types?: TicketType[];
+  /** Adds a last "Contact support" tab that shows these contacts instead of the form. */
+  support?: SupportOptions;
   /** Where the dialog host is appended; defaults to document.body. */
   container?: HTMLElement;
 }
 
 export interface FeedbackWidget {
-  /** Shows the dialog. */
-  open(type?: TicketType): Promise<void>;
+  /** Shows the dialog on this tab; a hidden one falls back to the first tab. */
+  open(type?: TicketType | "support"): Promise<void>;
   close(): void;
   destroy(): void;
 }

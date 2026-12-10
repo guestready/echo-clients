@@ -244,6 +244,77 @@ describe("createFeedback", () => {
     expect(el<HTMLElement>("[data-form-view]").hidden).toBe(false);
   });
 
+  it("shows the three ticket tabs and no support tab by default", async () => {
+    setup();
+    await widget.open();
+    const tabs = Array.from(shadow().querySelectorAll<HTMLElement>("[role=tab]"));
+    expect(tabs.map((tab) => tab.dataset.type)).toEqual(["feedback", "bug", "request"]);
+    expect(el("[data-support-view]")).toBeNull();
+  });
+
+  it("hides the ticket tabs left out of types and falls back to the first one", async () => {
+    setup({ types: ["request", "feedback"] });
+    await widget.open("bug");
+    const tabs = Array.from(shadow().querySelectorAll<HTMLElement>("[role=tab]"));
+    expect(tabs.map((tab) => tab.dataset.type)).toEqual(["feedback", "request"]);
+    expect(tabs[0]!.getAttribute("aria-selected")).toBe("true");
+    el<HTMLTextAreaElement>("textarea").value = "Hello";
+    await submit();
+    expect(calls[0]!.body.type).toBe("feedback");
+  });
+
+  it("swaps the form for the support contacts on the support tab, and back", async () => {
+    setup({ types: ["feedback", "request"], support: { email: "help@example.com", url: "https://help.example.com/new" } });
+    await widget.open();
+    const tabs = Array.from(shadow().querySelectorAll<HTMLButtonElement>("[role=tab]"));
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Product feedback", "Feature request", "Contact support"]);
+    expect(el<HTMLElement>("[data-support-view]").hidden).toBe(true);
+
+    tabs[2]!.click();
+    expect(tabs[2]!.getAttribute("aria-selected")).toBe("true");
+    expect(el<HTMLElement>("[data-fields]").hidden).toBe(true);
+    expect(el<HTMLElement>("[data-support-view]").hidden).toBe(false);
+    expect(el<HTMLAnchorElement>("a[href^=mailto]").href).toBe("mailto:help@example.com");
+    const request = el<HTMLAnchorElement>("[data-support-url]");
+    expect(request.href).toBe("https://help.example.com/new");
+    expect(request.target).toBe("_blank");
+    expect(request.rel).toBe("noopener noreferrer");
+    expect(el(".or")).not.toBeNull();
+
+    tabs[1]!.click();
+    expect(el<HTMLElement>("[data-fields]").hidden).toBe(false);
+    expect(el<HTMLElement>("[data-support-view]").hidden).toBe(true);
+    expect(el("[data-body-label]").textContent).toBe("What would you like us to build?");
+  });
+
+  it("shows only the support contacts it is given", async () => {
+    setup({ support: { email: "help@example.com" } });
+    await widget.open("support");
+    expect(el<HTMLElement>("[data-support-view]").hidden).toBe(false);
+    expect(el("a[href^=mailto]")).not.toBeNull();
+    expect(el("[data-support-url]")).toBeNull();
+    expect(el(".or")).toBeNull();
+    widget.destroy();
+
+    setup({ support: { url: "https://help.example.com/new" } });
+    await widget.open("support");
+    expect(el("[data-support-url]")).not.toBeNull();
+    expect(el("[data-copy]")).toBeNull();
+    expect(el(".or")).toBeNull();
+  });
+
+  it("copies the support email address", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    setup({ support: { email: "help@example.com" } });
+    await widget.open("support");
+    const copy = el<HTMLButtonElement>("[data-copy]");
+    expect(copy.getAttribute("aria-label")).toBe("Copy the email address");
+    copy.click();
+    expect(writeText).toHaveBeenCalledWith("help@example.com");
+    await vi.waitFor(() => expect(el("[data-copied]").textContent).toBe("Copied"));
+  });
+
   it("renders the dialog in the requested language, right to left for Arabic", async () => {
     setup({ locale: "fr-FR" });
     await widget.open();

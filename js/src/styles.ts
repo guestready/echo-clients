@@ -17,7 +17,7 @@ h2 { margin: 0; font-size: 21px; line-height: 26px; font-weight: 700; letter-spa
 .subtitle { margin: 3px 0 0; color: var(--muted); }
 .icon-button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; }
 .icon-button:hover { background: #eef1f6; color: var(--ink); }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 16px; padding: 3px; border-radius: 8px; background: #eef1f6; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-top: 16px; padding: 3px; border-radius: 8px; background: #eef1f6; }
 .tab { min-height: 32px; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; color: #5b6475; font-size: 13px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--primary); color: #fff; box-shadow: 0 1px 2px rgba(31, 36, 48, 0.18); }
@@ -59,6 +59,13 @@ textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 
 .shot-preview { gap: 6px; flex-direction: column; }
 .spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: echo-spin 0.8s linear infinite; }
 @keyframes echo-spin { to { transform: rotate(360deg); } }
+a.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); }
+.support { margin-top: 20px; }
+.support h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.support-text { margin: 4px 0 0; color: var(--muted); }
+.support-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.button.square { display: inline-flex; align-items: center; justify-content: center; width: 35px; padding: 0; color: var(--primary); }
+.or { margin: 12px 0; color: var(--muted); font-size: 12px; }
 .sent { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 8px 2px; }
 .sent-close { position: absolute; top: -10px; right: -12px; }
 .sent-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #e3f4ea; color: #1f8a4c; margin-bottom: 14px; }

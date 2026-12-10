@@ -18,7 +18,7 @@ pip install "echo-client[django] @ git+https://github.com/guestready/echo-client
 JavaScript (`package.json`):
 
 ```json
-"@guestready/echo-feedback": "https://github.com/guestready/echo-clients/releases/download/v0.2.2/guestready-echo-feedback-0.2.2.tgz"
+"@guestready/echo-feedback": "https://github.com/guestready/echo-clients/releases/download/v0.2.3/guestready-echo-feedback-0.2.3.tgz"
 ```
 
 Each release also has `echo-feedback.iife.js`, a self-contained bundle exposing the global `EchoFeedback`.
@@ -59,6 +59,16 @@ button.onclick = () => feedback.open(); // or feedback.open("bug")
 ```
 
 The dialog renders in a shadow root. The dialog opens instantly; the screenshot is taken only when the user clicks "Add a screenshot", from a DOM clone, with a spinner while it runs. Password inputs and elements matching `screenshot.mask` are painted over. It gives up after `screenshot.timeout` ms (default 15000) and refuses pages with more than `screenshot.maxElements` elements (default 15000), leaving the user free to attach a file instead. `screenshot: false` hides the option. Other options: `onSubmitted(ticket)`, `maxFiles` (default 5).
+
+`types` picks the ticket tabs to show, in their fixed order (default all three: `["feedback", "bug", "request"]`). `support: { email, url }` adds a last "Contact support" tab that replaces the form with the support contacts: the email as a `mailto:` button with a copy button, and the url as a "Submit request" button opening in a new tab; each shows only when given. `open("support")` opens on that tab; opening on a hidden tab falls back to the first one.
+
+```ts
+createFeedback({
+  ...,
+  types: ["feedback", "request"],
+  support: { email: "help@example.com", url: "https://help.example.com/requests/new" },
+});
+```
 
 ### Languages
 

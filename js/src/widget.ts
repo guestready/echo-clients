@@ -5,6 +5,8 @@ import { capturePage, pageTooLarge } from "./screenshot";
 import { STYLES } from "./styles";
 import type { FeedbackOptions, FeedbackWidget, Labels, Page, Ticket, TicketType } from "./types";
 
+type Tab = TicketType | "support";
+
 const TYPES: TicketType[] = ["feedback", "bug", "request"];
 const MB = 1024 * 1024;
 const MAX_IMAGE_BYTES = 10 * MB;
@@ -46,16 +48,21 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
   const labels: Labels = mergeLabels(options.labels, locale);
   const api = new HostApi(options);
   const maxFiles = options.maxFiles ?? 5;
+  const shown = TYPES.filter((value) => options.types?.includes(value) ?? true);
+  const types = shown.length ? shown : TYPES;
+  const first = types[0]!;
 
   const host = document.createElement("echo-feedback");
   const root = host.attachShadow({ mode: "open" });
-  root.innerHTML = `<style>${STYLES}</style>${template(labels, locale)}`;
+  root.innerHTML = `<style>${STYLES}</style>${template(labels, locale, types, options)}`;
   (options.container ?? document.body).appendChild(host);
 
   const $ = <T extends Element>(selector: string): T => root.querySelector(selector) as T;
   const dialog = $<HTMLDialogElement>("dialog");
   const form = $<HTMLFormElement>("form");
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-type]"));
+  const fields = $<HTMLElement>("[data-fields]");
+  const supportView = $<HTMLElement>("[data-support-view]");
   const bodyLabel = $<HTMLLabelElement>("[data-body-label]");
   const body = $<HTMLTextAreaElement>("textarea");
   const shotSection = $<HTMLElement>("[data-shot]");
@@ -74,7 +81,7 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
   const head = $<HTMLElement>("[data-head]");
   const sentBody = $<HTMLParagraphElement>("[data-sent-body]");
 
-  let type: TicketType = "feedback";
+  let type: Tab = first;
   let page: Page = defaultPage();
   let key = newKey();
   let files: Attachment[] = [];
@@ -84,9 +91,12 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
   let sent = false;
   let capturing = 0;
 
-  function selectType(next: TicketType): void {
+  function selectType(next: Tab): void {
     type = next;
     for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.type === next));
+    fields.hidden = next === "support";
+    if (supportView) supportView.hidden = next !== "support";
+    if (next === "support") return;
     bodyLabel.textContent = labels.types[next].label;
     body.placeholder = labels.types[next].placeholder;
   }
@@ -212,7 +222,7 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
   }
 
   async function send(): Promise<void> {
-    if (sending) return;
+    if (sending || type === "support") return;
     const text = body.value.trim();
     if (!text) {
       showError(labels.blankBody);
@@ -274,12 +284,20 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
     sentView.hidden = true;
     head.hidden = false;
     showError("");
-    selectType("feedback");
+    selectType(first);
     renderFiles();
     clearShot();
   }
 
-  for (const tab of tabs) tab.addEventListener("click", () => selectType(tab.dataset.type as TicketType));
+  for (const tab of tabs) tab.addEventListener("click", () => selectType(tab.dataset.type as Tab));
+  const copy = root.querySelector<HTMLButtonElement>("[data-copy]");
+  copy?.addEventListener("click", () => {
+    navigator.clipboard?.writeText(options.support?.email ?? "").then(() => {
+      const status = $<HTMLElement>("[data-copied]");
+      status.textContent = labels.copied;
+      setTimeout(() => (status.textContent = ""), 2000);
+    }, () => {});
+  });
   fileInput.addEventListener("change", () => addFiles(fileInput.files));
   drop.addEventListener("dragover", (event) => {
     event.preventDefault();
@@ -311,10 +329,11 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
     async open(initial?: TicketType) {
       if (dialog.open) return;
       if (sent) reset();
-      if (initial && TYPES.includes(initial)) selectType(initial);
+      if (initial) selectType(tabs.some((tab) => tab.dataset.type === initial) ? initial : first);
       page = options.page?.() ?? defaultPage();
       dialog.showModal();
-      body.focus();
+      if (type === "support") tabs[tabs.length - 1]!.focus();
+      else body.focus();
     },
     close() {
       dialog.close();
@@ -326,11 +345,29 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
   };
 }
 
-function template(labels: Labels, locale: Locale): string {
-  const tabs = TYPES.map(
-    (value) =>
-      `<button type="button" role="tab" class="tab" data-type="${value}" aria-selected="${value === "feedback"}">${escape(labels.types[value].tab)}</button>`,
-  ).join("");
+function template(labels: Labels, locale: Locale, types: TicketType[], options: FeedbackOptions): string {
+  const tab = (value: Tab, text: string) =>
+    `<button type="button" role="tab" class="tab" data-type="${value}" aria-selected="${value === types[0]}">${escape(text)}</button>`;
+  const tabs = types.map((value) => tab(value, labels.types[value].tab)).join("");
+  const { email, url } = options.support ?? {};
+  const emailBlock = email
+    ? `<p class="label">${escape(labels.supportEmail)}</p>
+      <div class="support-row">
+        <a class="button primary" href="mailto:${escape(email)}">${escape(email)}</a>
+        <button type="button" class="button square" data-copy aria-label="${escape(labels.copyEmail)}" title="${escape(labels.copyEmail)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+        <span class="hint" role="status" data-copied></span>
+      </div>`
+    : "";
+  const urlBlock = url
+    ? `<a class="button primary" href="${escape(url)}" target="_blank" rel="noopener noreferrer" data-support-url>${escape(labels.supportRequest)}</a>`
+    : "";
+  const supportPanel = options.support
+    ? `<div class="support" data-support-view hidden>
+        <h3>${escape(labels.supportTitle)}</h3>
+        <p class="support-text">${escape(labels.supportText)}</p>
+        ${emailBlock}${email && url ? `<p class="or">${escape(labels.or)}</p>` : ""}${urlBlock}
+      </div>`
+    : "";
   return `
 <dialog aria-labelledby="echo-title" lang="${locale}" dir="${RTL_LOCALES.has(locale) ? "rtl" : "ltr"}">
   <form novalidate>
@@ -342,9 +379,11 @@ function template(labels: Labels, locale: Locale): string {
       <button type="button" class="icon-button" data-close aria-label="${escape(labels.close)}">&times;</button>
     </div>
     <div data-form-view>
-      <div role="tablist" class="tabs">${tabs}</div>
-      <label class="label" for="echo-body" data-body-label>${escape(labels.types.feedback.label)}</label>
-      <textarea id="echo-body" required placeholder="${escape(labels.types.feedback.placeholder)}"></textarea>
+      <div role="tablist" class="tabs">${tabs}${options.support ? tab("support", labels.supportTab) : ""}</div>
+      ${supportPanel}
+      <div data-fields>
+      <label class="label" for="echo-body" data-body-label>${escape(labels.types[types[0]!].label)}</label>
+      <textarea id="echo-body" required placeholder="${escape(labels.types[types[0]!].placeholder)}"></textarea>
       <div class="shot" data-shot>
         <div class="shot-preview" data-shot-preview></div>
         <div class="shot-body">
@@ -365,6 +404,7 @@ function template(labels: Labels, locale: Locale): string {
       <div class="foot">
         <button type="button" class="button" data-close>${escape(labels.cancel)}</button>
         <button type="submit" class="button primary" data-submit>${escape(labels.submit)}</button>
+      </div>
       </div>
     </div>
     <div class="sent" data-sent-view hidden>
