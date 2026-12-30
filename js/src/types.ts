@@ -73,6 +73,8 @@ export interface ScreenshotOptions {
   maxElements?: number;
 }
 
+export type Theme = "light" | "dark";
+
 export interface FeedbackOptions {
   /** Your backend's endpoints (echo_client.django.feedback_urls), never Echo itself. */
   endpoints: { uploads: string; tickets: string };
@@ -94,6 +96,8 @@ export interface FeedbackOptions {
   types?: TicketType[];
   /** Adds a last "Contact support" tab that shows these contacts instead of the form. */
   support?: SupportOptions;
+  /** Colours of the dialog, read each time it opens; defaults to light. */
+  theme?: () => Theme;
   /** Where the dialog host is appended; defaults to document.body. */
   container?: HTMLElement;
 }

@@ -331,6 +331,7 @@ export function createFeedback(options: FeedbackOptions): FeedbackWidget {
       if (sent) reset();
       if (initial) selectType(tabs.some((tab) => tab.dataset.type === initial) ? initial : first);
       page = options.page?.() ?? defaultPage();
+      host.dataset.theme = options.theme?.() ?? "light";
       dialog.showModal();
       if (type === "support") tabs[tabs.length - 1]!.focus();
       else body.focus();

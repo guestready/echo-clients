@@ -18,7 +18,7 @@ pip install "echo-client[django] @ git+https://github.com/guestready/echo-client
 JavaScript (`package.json`):
 
 ```json
-"@guestready/echo-feedback": "https://github.com/guestready/echo-clients/releases/download/v0.2.3/guestready-echo-feedback-0.2.3.tgz"
+"@guestready/echo-feedback": "https://github.com/guestready/echo-clients/releases/download/v0.2.4/guestready-echo-feedback-0.2.4.tgz"
 ```
 
 Each release also has `echo-feedback.iife.js`, a self-contained bundle exposing the global `EchoFeedback`.
@@ -68,6 +68,14 @@ createFeedback({
   types: ["feedback", "request"],
   support: { email: "help@example.com", url: "https://help.example.com/requests/new" },
 });
+```
+
+### Dark theme
+
+The dialog is light unless `theme` returns `"dark"`. The option is a function, called each time the dialog opens, so it follows a page whose theme can change:
+
+```ts
+createFeedback({ ..., theme: () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light") });
 ```
 
 ### Languages

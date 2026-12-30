@@ -8,6 +8,7 @@ export type {
   Page,
   ScreenshotOptions,
   SupportOptions,
+  Theme,
   Ticket,
   TicketType,
   TypeLabels,

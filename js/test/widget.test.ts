@@ -315,6 +315,22 @@ describe("createFeedback", () => {
     await vi.waitFor(() => expect(el("[data-copied]").textContent).toBe("Copied"));
   });
 
+  it("reads the theme each time it opens, light by default", async () => {
+    setup();
+    await widget.open();
+    expect(document.querySelector<HTMLElement>("echo-feedback")!.dataset.theme).toBe("light");
+    widget.destroy();
+
+    let theme: "light" | "dark" = "dark";
+    setup({ theme: () => theme });
+    await widget.open();
+    expect(document.querySelector<HTMLElement>("echo-feedback")!.dataset.theme).toBe("dark");
+    widget.close();
+    theme = "light";
+    await widget.open();
+    expect(document.querySelector<HTMLElement>("echo-feedback")!.dataset.theme).toBe("light");
+  });
+
   it("renders the dialog in the requested language, right to left for Arabic", async () => {
     setup({ locale: "fr-FR" });
     await widget.open();
